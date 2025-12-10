@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>VerdeVida - Sistema de Gestión de Frutas y Verduras</title>
+    <meta name="description" content="Sistema integral de gestión empresarial (ERP) para cadenas de frutas y verduras - Python + Flet + SQLite - Desarrollado por Sarahi Silva Rocha" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        .card-hover { transition: all 0.4s ease; }
+        .card-hover:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.3); }
+        .hero-bg { background-image: radial-gradient(#90EE9030 1px, transparent 1px); background-size: 20px 20px; }
+        .img-natural { width: auto; max-width: 100%; height: auto; margin: 0 auto; display: block; }
+        .back-to-top { transition: all 0.3s ease; }
+        .back-to-top:hover { transform: scale(1.1); }
+        .galeria-titulo::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 60%; height: 4px; border-radius: 3px; background: linear-gradient(to right, #16a34a, #0d9488); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
+    <button onclick="scrollToTop()" id="backToTop" class="fixed bottom-8 right-8 z-50 bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl back-to-top opacity-0 invisible transition-all duration-500">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- NAV -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-xl border-b border-green-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#inicio" class="text-3xl font-extrabold flex items-center gap-2">
+                <i class="fas fa-seedling text-green-600"></i>
+                <span class="bg-gradient-to-r from-green-600 to-teal-700 bg-clip-text text-transparent">VerdeVida</span>
+            </a>
+            <div class="hidden lg:flex space-x-10 font-semibold">
+                <a href="#inicio" class="hover:text-green-700 transition">Inicio</a>
+                <a href="#empresa" class="hover:text-green-700 transition">Empresa</a>
+                <a href="#funcionalidades" class="hover:text-green-700 transition">Características</a>
+                <a href="#arquitectura" class="hover:text-green-700 transition">Arquitectura</a>
+                <a href="#capturas" class="hover:text-green-700 transition">Galería</a>
+                <a href="#tecnologias" class="hover:text-green-700 transition">Tecnologías</a>
+            </div>
+            <button id="menuBtn" class="lg:hidden text-3xl text-green-700"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- MENÚ LATERAL MÓVIL -->
+    <div id="mobileMenu" class="fixed inset-0 z-50 bg-black/50 hidden" onclick="closeMenu()">
+        <div class="bg-white w-80 h-full shadow-2xl p-8" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-2xl font-bold text-green-700">VerdeVida</h3>
+                <button onclick="closeMenu()" class="text-3xl text-gray-600 hover:text-red-600"><i class="fas fa-times"></i></button>
+            </div>
+            <nav class="space-y-6 text-lg font-medium">
+                <a href="#empresa" onclick="closeMenu()" class="block hover:text-green-700 transition">Quiénes Somos</a>
+                <a href="#mision" onclick="closeMenu()" class="block hover:text-green-700 transition">Misión</a>
+                <a href="#vision" onclick="closeMenu()" class="block hover:text-green-700 transition">Visión</a>
+                <a href="#valores" onclick="closeMenu()" class="block hover:text-green-700 transition">Valores</a>
+                <a href="#capturas" onclick="closeMenu()" class="block hover:text-green-700 transition">Galería</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="inicio" class="max-w-7xl mx-auto px-6 py-20 md:py-32 text-center hero-bg" data-aos="fade-up">
+        <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-16 card-hover border border-green-200/50">
+            <i class="fas fa-leaf text-8xl text-green-600 mb-8"></i>
+            <h1 class="text-6xl md:text-8xl font-extrabold bg-gradient-to-r from-green-700 via-emerald-600 to-teal-800 bg-clip-text text-transparent mb-6 leading-tight">
+                VerdeVida
+            </h1>
+            <p class="text-2xl md:text-4xl text-green-800 font-extrabold mb-4">Sistema Integral de Gestión Empresarial (ERP)</p>
+            <p class="text-xl md:text-2xl text-gray-700 max-w-5xl mx-auto mb-8">
+                Proyecto académico completo para una cadena líder en distribución de frutas y verduras frescas.
+            </p>
+            <div class="flex justify-center">
+                <div class="bg-gray-500 text-white px-10 py-4 rounded-full text-xl font-bold opacity-80 shadow-xl flex items-center gap-3">
+                </div>
+            </div>
+            <p class="text-lg text-gray-600 mt-6">Desarrollado por <strong class="text-green-700">Sarahi Silva Rocha</strong> • 2025</p>
+        </div>
+    </section>
+
+    <!-- EMPRESA -->
+    <section id="empresa" class="max-w-7xl mx-auto px-6 py-20 bg-gradient-to-br from-green-50 to-emerald-50">
+        <div class="grid md:grid-cols-2 gap-12 items-center" data-aos="fade-right">
+            <div>
+                <h2 class="text-5xl font-extrabold text-green-800 mb-6">Sobre VerdeVida</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                    <strong>VerdeVida</strong> es una empresa mexicana fundada en 2018, especializada en la comercialización y distribución de frutas y verduras 100% frescas y orgánicas. 
+                    Contamos con 3 sucursales estratégicas en León, Guanajuato: Centro, Norte y Sur.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Nuestro compromiso es llevar productos de la más alta calidad directamente del campo a tu mesa, apoyando a productores locales y promoviendo una alimentación saludable y sostenible.
+                </p>
+            </div>
+            <div data-aos="fade-left">
+                <img src="imagenes/logo.png" alt="Frutas y verduras" class="rounded-3xl shadow-2xl">
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10 mt-20">
+            <div id="mision" class="bg-white rounded-3xl p-10 shadow-2xl card-hover text-center border-t-8 border-green-600" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-heart text-5xl text-green-600 mb-6"></i>
+                <h3 class="text-2xl font-bold text-green-800 mb-4">Misión</h3>
+                <p class="text-gray-700">Ofrecer productos frescos, saludables y accesibles a todas las familias mexicanas.</p>
+            </div>
+            <div id="vision" class="bg-white rounded-3xl p-10 shadow-2xl card-hover text-center border-t-8 border-emerald-600" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-mountain text-5xl text-emerald-600 mb-6"></i>
+                <h3 class="text-2xl font-bold text-emerald-800 mb-4">Visión</h3>
+                <p class="text-gray-700">Ser la cadena líder en México en productos orgánicos para 2030.</p>
+            </div>
+            <div id="valores" class="bg-white rounded-3xl p-10 shadow-2xl card-hover text-center border-t-8 border-teal-600" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-seedling text-5xl text-teal-600 mb-6"></i>
+                <h3 class="text-2xl font-bold text-teal-800 mb-4">Valores</h3>
+                <p class="text-gray-700">Calidad • Sostenibilidad • Honestidad • Salud • Comunidad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section id="funcionalidades" class="max-w-7xl mx-auto px-6 py-20 md:py-32" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-gray-800">Características que Impulsan el Negocio</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white rounded-2xl shadow-xl p-6 card-hover border-l-4 border-green-500">
+                <i class="fas fa-file-invoice-dollar text-4xl text-green-600 mb-4"></i>
+                <h3 class="text-xl font-bold">Facturación Automática</h3>
+                <p class="text-gray-600 text-sm">Facturas PDF profesionales (IVA 16%) con ReportLab.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-6 card-hover border-l-4 border-emerald-500">
+                <i class="fas fa-warehouse text-4xl text-emerald-600 mb-4"></i>
+                <h3 class="text-xl font-bold">Control de Inventario</h3>
+                <p class="text-gray-600 text-sm">Stock por sucursal en tiempo real.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-6 card-hover border-l-4 border-teal-500">
+                <i class="fas fa-chart-line text-4xl text-teal-600 mb-4"></i>
+                <h3 class="text-xl font-bold">Estadísticas</h3>
+                <p class="text-gray-600 text-sm">Dashboard avanzado con Matplotlib.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-6 card-hover border-l-4 border-lime-500">
+                <i class="fas fa-users-cog text-4xl text-lime-600 mb-4"></i>
+                <h3 class="text-xl font-bold">Gestión de Clientes</h3>
+                <p class="text-gray-600 text-sm">Organigrama profesional generado con Graphviz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARQUITECTURA -->
+    <section id="arquitectura" class="max-w-7xl mx-auto px-6 py-20 md:py-32 bg-gray-100 rounded-3xl shadow-inner border border-green-200" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">Arquitectura de la Aplicación</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 text-center">
+            <div class="bg-white rounded-2xl shadow-xl p-8 border-t-8 border-green-600 card-hover">
+                <i class="fas fa-code-branch text-6xl text-green-600 mb-4"></i>
+                <h3 class="text-2xl font-bold">Frontend (Flet)</h3>
+                <p class="text-gray-600">Interfaz moderna multiplataforma.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-8 border-t-8 border-emerald-600 card-hover">
+                <i class="fab fa-python text-6xl text-emerald-600 mb-4"></i>
+                <h3 class="text-2xl font-bold">Controlador (Python)</h3>
+                <p class="text-gray-600">Lógica, validaciones, Pandas.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-xl p-8 border-t-8 border-teal-600 card-hover">
+                <i class="fas fa-database text-6xl text-teal-600 mb-4"></i>
+                <h3 class="text-2xl font-bold">Modelo (SQLite)</h3>
+                <p class="text-gray-600">Base de datos verdevida.db.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECNOLOGÍAS -->
+    <section id="tecnologias" class="max-w-7xl mx-auto px-6 py-20 md:py-32" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">Stack Tecnológico</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><i class="fab fa-python text-7xl text-yellow-500"></i><p class="font-bold">Python</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><img src="https://flet.dev/img/flet-logo.svg" class="h-20 mx-auto mb-2"><p class="font-bold">Flet</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><img src="https://www.sqlite.org/images/sqlite370_banner.gif" class="h-20 mx-auto"><p class="font-bold">SQLite</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><img src="https://matplotlib.org/stable/_static/logo2.png" class="h-16 mx-auto"><p class="font-bold">Matplotlib</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><img src="https://www.reportlab.com/media/logos/rl_logo.jpg" class="h-16 mx-auto"><p class="font-bold">ReportLab</p></div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg text-center card-hover border"><img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="h-16 mx-auto"><p class="font-bold">Pandas</p></div>
+        </div>
+    </section>
+
+    <!-- GALERÍA COMPLETA CON TUS 8 CAPTURAS -->
+    <section id="capturas" class="max-w-7xl mx-auto px-6 py-20 md:py-32" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 galeria-titulo relative inline-block">Galería de Vistas del Sistema</h2>
+        <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-green-200/50 p-6"><img src="imagenes/organigrama.png" alt="Organigrama" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">1. Organigrama Empresarial</h3><p class="text-gray-700 mt-2">Estructura jerárquica generada con Graphviz.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/registro de ventas.png" alt="Registro de Ventas" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">2. Registro de Ventas</h3><p class="text-gray-700">Cálculo automático de IVA y validación de stock.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/clientes.png" alt="Clientes" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">3. Gestión de Clientes</h3><p class="text-gray-700">Registro completo almacenado en SQLite.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/ejemplo de factura.png" alt="Factura" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">4. Facturación PDF</h3><p class="text-gray-700">Generada automáticamente con ReportLab.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/estadisticas general.png" alt="Estadísticas" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">5. Dashboard de Estadísticas</h3><p class="text-gray-700">Visualización avanzada con Matplotlib.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/ventas por genero.png" alt="Ventas por género" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">6. Ventas por Género</h3><p class="text-gray-700">Análisis demográfico del negocio.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/inventario por sucursal.png" alt="Inventario" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">7. Inventario por Sucursal</h3><p class="text-gray-700">Stock por ubicación detallada.</p></div></div>
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden card-hover border border-gray-200 p-6"><img src="imagenes/Sucursales.png" alt="Sucursales" class="img-natural"><div class="p-6 text-center"><h3 class="text-2xl font-extrabold text-green-800">8. Vista de Sucursales</h3><p class="text-gray-700">Localización de las 3 sucursales activas.</p></div></div>
+        </div>
+    </section>
+
+    <!-- FOOTER PROFESIONAL -->
+    <footer class="bg-gradient-to-r from-gray-900 via-green-900 to-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 flex items-center gap-3"><i class="fas fa-seedling text-green-400"></i> VerdeVida</h3>
+                    <p class="text-gray-300">Llevando lo mejor del campo a tu mesa desde 2018.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-300"><li><a href="#inicio" class="hover:text-green-400 transition">Inicio</a></li><li><a href="#empresa" class="hover:text-green-400 transition">Empresa</a></li><li><a href="#capturas" class="hover:text-green-400 transition">Galería</a></li></ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contacto</h4>
+                    <p class="text-gray-300 space-y-2">
+                        <span class="block"><i class="fas fa-envelope"></i> contacto@verdevida.mx</span>
+                        <span class="block"><i class="fas fa-phone"></i> +52 (477) 191 5352</span>
+                        <span class="block"><i class="fas fa-map-marker-alt"></i> León, Guanajuato, México</span>
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Redes</h4>
+                    <div class="flex gap-4 text-3xl">
+                        <a href="#" class="text-green-400 hover:text-white transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-green-400 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-green-400 hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-green-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 VerdeVida | Todos los derechos reservados</p>
+                <p class="text-sm mt-2">Sistema ERP desarrollado por <strong class="text-green-400">Sarahi Silva Rocha</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({ duration: 800, once: true });
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.remove('opacity-100', 'visible');
+                backToTop.classList.add('opacity-0', 'invisible');
+            }
+        });
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        document.getElementById('menuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.remove('hidden');
+        });
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
